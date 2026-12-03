@@ -1,0 +1,368 @@
+/* ==========================================================================
+   Meridiem-Yn — personal site
+   Paper, navy and one green accent. No frameworks, no web fonts.
+   ========================================================================== */
+
+:root {
+  --paper: #faf9f6;
+  --ink: #14202e;
+  --body: #4a5563;
+  --muted: #8a94a0;
+  --line: #e3ded4;
+  --navy: #12345b;
+  --teal: #0e7c6b;
+
+  --serif: "Source Serif 4", Georgia, "Times New Roman", serif;
+  --sans: "Inter", "Segoe UI", system-ui, -apple-system, sans-serif;
+  --mono: "Cascadia Code", "SF Mono", Consolas, "Courier New", monospace;
+
+  --measure: 900px;
+  --gutter: 40px;
+}
+
+*,
+*::before,
+*::after { box-sizing: border-box; }
+
+html {
+  scroll-behavior: smooth;
+  -webkit-text-size-adjust: 100%;
+}
+
+body {
+  margin: 0;
+  background: var(--paper);
+  color: var(--body);
+  font-family: var(--sans);
+  font-size: 16px;
+  line-height: 1.65;
+  -webkit-font-smoothing: antialiased;
+}
+
+.wrap {
+  max-width: var(--measure);
+  margin: 0 auto;
+  padding: 0 var(--gutter);
+}
+
+/* Keep anchor targets clear of the sticky nav */
+[id] { scroll-margin-top: 68px; }
+
+/* Focus — visible for keyboards, quiet for mice -------------------------- */
+:focus-visible {
+  outline: 2px solid var(--teal);
+  outline-offset: 3px;
+  border-radius: 2px;
+}
+
+.skip-link {
+  position: absolute;
+  left: -9999px;
+  top: 0;
+  background: var(--navy);
+  color: #fff;
+  padding: 10px 16px;
+  font-size: 13px;
+  z-index: 100;
+}
+.skip-link:focus { left: 12px; top: 12px; }
+
+/* Navigation ------------------------------------------------------------ */
+.site-nav {
+  position: sticky;
+  top: 0;
+  z-index: 40;
+  background: rgba(250, 249, 246, 0.94);
+  border-bottom: 1px solid var(--line);
+  backdrop-filter: blur(8px);
+  -webkit-backdrop-filter: blur(8px);
+  transition: box-shadow 200ms ease;
+}
+.site-nav.is-scrolled {
+  box-shadow: 0 10px 24px -22px rgba(20, 32, 46, 0.8);
+}
+
+.nav-inner {
+  max-width: var(--measure);
+  margin: 0 auto;
+  padding: 16px var(--gutter);
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 20px;
+}
+
+.brand {
+  font-family: var(--serif);
+  font-size: 16px;
+  color: var(--ink);
+  text-decoration: none;
+  letter-spacing: -0.01em;
+}
+
+.nav-links {
+  display: flex;
+  gap: 22px;
+  font-size: 12.5px;
+}
+
+.nav-links a {
+  position: relative;
+  color: var(--body);
+  text-decoration: none;
+  padding-bottom: 2px;
+}
+.nav-links a::after {
+  content: "";
+  position: absolute;
+  left: 0;
+  bottom: 0;
+  width: 0;
+  height: 1px;
+  background: var(--teal);
+  transition: width 220ms ease;
+}
+.nav-links a:hover,
+.nav-links a.is-current { color: var(--ink); }
+.nav-links a:hover::after,
+.nav-links a.is-current::after { width: 100%; }
+
+/* Masthead -------------------------------------------------------------- */
+.masthead { padding: 72px 0 56px; }
+
+.kicker {
+  margin: 0;
+  font-family: var(--mono);
+  font-size: 10px;
+  letter-spacing: 0.24em;
+  text-transform: uppercase;
+  color: var(--teal);
+}
+
+h1 {
+  margin: 14px 0 10px;
+  font-family: var(--serif);
+  font-weight: 500;
+  font-size: 56px;
+  line-height: 1.05;
+  letter-spacing: -0.025em;
+  color: var(--ink);
+}
+
+.subtitle {
+  margin: 0;
+  font-size: 16px;
+  color: var(--navy);
+}
+
+.lede {
+  margin: 20px 0 0;
+  font-size: 15px;
+  max-width: 34em;
+}
+
+.meta {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px 22px;
+  margin: 26px 0 0;
+  font-family: var(--mono);
+  font-size: 11.5px;
+  color: var(--muted);
+}
+.meta a {
+  color: var(--navy);
+  text-decoration: none;
+  border-bottom: 1px solid rgba(18, 52, 91, 0.25);
+  padding-bottom: 1px;
+}
+.meta a:hover { color: var(--teal); border-color: var(--teal); }
+
+/* Sections -------------------------------------------------------------- */
+section { padding: 44px 0; border-top: 1px solid var(--line); }
+
+.label {
+  margin: 0 0 18px;
+  font-family: var(--mono);
+  font-size: 10px;
+  letter-spacing: 0.2em;
+  text-transform: uppercase;
+  color: var(--teal);
+}
+.label span { color: var(--muted); }
+
+/* About ----------------------------------------------------------------- */
+.about p {
+  margin: 0 0 14px;
+  max-width: 62ch;
+  font-size: 15px;
+}
+.about strong { color: var(--ink); font-weight: 600; }
+
+.facts {
+  margin: 18px 0 0 !important;
+  font-family: var(--mono);
+  font-size: 11.5px;
+  letter-spacing: 0.02em;
+  color: var(--muted);
+}
+
+/* Projects -------------------------------------------------------------- */
+.project {
+  display: grid;
+  grid-template-columns: 1fr 200px;
+  gap: 28px;
+  padding: 20px 0;
+  border-bottom: 1px solid var(--line);
+}
+.project:last-child { border-bottom: 0; padding-bottom: 0; }
+
+.project h2 {
+  margin: 0 0 4px;
+  font-family: var(--serif);
+  font-size: 20px;
+  font-weight: 600;
+  letter-spacing: -0.01em;
+  color: var(--ink);
+}
+
+.project-body p {
+  margin: 0;
+  max-width: 46ch;
+  font-size: 13.5px;
+}
+
+.project-meta {
+  text-align: right;
+  font-family: var(--mono);
+  font-size: 10.5px;
+  line-height: 1.9;
+  color: var(--muted);
+}
+.project-meta a {
+  display: block;
+  width: fit-content;
+  margin-left: auto;
+  color: var(--navy);
+  text-decoration: none;
+  border-bottom: 1px solid rgba(18, 52, 91, 0.25);
+  padding-bottom: 1px;
+}
+.project-meta a:hover { color: var(--teal); border-color: var(--teal); }
+
+/* Toolkit --------------------------------------------------------------- */
+.tools {
+  display: flex;
+  flex-wrap: wrap;
+  font-size: 14px;
+  line-height: 2.1;
+  color: var(--ink);
+}
+.tools span::after {
+  content: "·";
+  margin: 0 13px;
+  color: #cdc6b8;
+}
+.tools span:last-child::after { content: ""; margin: 0; }
+
+/* Contact --------------------------------------------------------------- */
+.contact {
+  background: var(--navy);
+  color: #eaeef5;
+  padding: 44px 0;
+}
+.contact-inner {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 32px;
+  flex-wrap: wrap;
+}
+
+.contact h2 {
+  margin: 0;
+  font-family: var(--serif);
+  font-size: 26px;
+  font-weight: 400;
+  letter-spacing: -0.01em;
+  color: #fff;
+}
+
+.contact-inner p {
+  margin: 8px 0 0;
+  font-size: 13px;
+  color: rgba(234, 238, 245, 0.6);
+}
+
+.contact-mail { margin: 0 !important; }
+.contact-mail a {
+  font-family: var(--mono);
+  font-size: 12.5px;
+  color: rgba(234, 238, 245, 0.75);
+  text-decoration: none;
+  border-bottom: 1px solid rgba(234, 238, 245, 0.35);
+  padding-bottom: 2px;
+}
+.contact-mail a:hover { color: #fff; border-color: #fff; }
+
+/* Footer ---------------------------------------------------------------- */
+.site-footer { padding: 20px 0 34px; }
+.footer-inner {
+  display: flex;
+  justify-content: space-between;
+  gap: 12px;
+  flex-wrap: wrap;
+  font-family: var(--mono);
+  font-size: 10.5px;
+  color: var(--muted);
+}
+.footer-inner p { margin: 0; }
+
+/* Small screens --------------------------------------------------------- */
+@media (max-width: 760px) {
+  :root { --gutter: 22px; }
+
+  .masthead { padding: 48px 0 40px; }
+  h1 { font-size: 40px; }
+  .subtitle { font-size: 15px; }
+
+  .nav-inner { padding: 14px var(--gutter); }
+  .nav-links { gap: 16px; font-size: 11.5px; }
+
+  section { padding: 34px 0; }
+
+  .project {
+    grid-template-columns: 1fr;
+    gap: 10px;
+  }
+  .project-meta { text-align: left; }
+  .project-meta a { margin-left: 0; }
+
+  .contact-inner { flex-direction: column; align-items: flex-start; }
+}
+
+@media (max-width: 380px) {
+  .nav-links { gap: 12px; font-size: 11px; }
+  h1 { font-size: 34px; }
+}
+
+/* Motion, printing ------------------------------------------------------ */
+@media (prefers-reduced-motion: reduce) {
+  html { scroll-behavior: auto; }
+  *,
+  *::before,
+  *::after {
+    transition-duration: 0.01ms !important;
+    animation-duration: 0.01ms !important;
+  }
+}
+
+@media print {
+  .site-nav,
+  .skip-link { display: none; }
+  body { background: #fff; color: #000; }
+  .contact { background: #fff; color: #000; }
+  .contact h2,
+  .contact-inner p,
+  .contact-mail a { color: #000; }
+}
